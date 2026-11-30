@@ -6,7 +6,7 @@
 /*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:43:30 by username          #+#    #+#             */
-/*   Updated: 2026/11/30 14:14:16 by pedros           ###   ########.fr       */
+/*   Updated: 2026/11/30 14:39:02 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	check_int(char *argv)
 
 	i = 0;
 	numb = 0;
-	while (argv[i] >= '0' && argv[i] <= '9')
+	while ((argv[i] >= '0' && argv[i] <= '9') || (argv[i] == '-' && i == 0))
 	{
 		numb = (numb * 10) + (argv[i] - '0');
 		i++;
@@ -67,11 +67,11 @@ int	check_for_errors(int argc, char **argv)
 		j = i + 1;
 		while (argc > j)
 		{
-			if (argv[i] == argv[j])
+			if (ft_atoi(argv[i]) == ft_atoi(argv[j]))
 				return (-1);
 			j++;
 		}
-		if (check_int(argv[i]) < 0)
+		if (check_int(argv[i]) == -1 && argv[i] != "-1")
 			return (-1);
 		i++;
 	}
