@@ -6,17 +6,37 @@
 /*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 15:00:14 by username          #+#    #+#             */
-/*   Updated: 2026/11/26 18:14:15 by pedros           ###   ########.fr       */
+/*   Updated: 2026/11/27 15:29:14 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-// Needs this for delone function, but we don't want to touch content
-// NEEDS CHANGING LATER
-
-void	delete_lstcontent(void *content)
+float	calculate_disorder(t_list *stack)
 {
+	int		i;
+	int		j;
+	t_list	*current_node;
+	float	mistakes;
+	float	total_pairs;
+
+	i = 0;
+	mistakes = 0;
+	total_pairs = 0;
+	while (stack)
+	{
+		j = i + 1;
+		current_node = stack->next;
+		while (current_node)
+		{
+			total_pairs++;
+			if (ft_atoi(stack->content) > ft_atoi(current_node->content))
+				mistakes++;
+			current_node = current_node->next;
+		}
+		stack = stack->next;
+	}
+	return (mistakes / total_pairs);
 }
 
 void	ft_push(t_list **first, t_list **second)
@@ -27,7 +47,7 @@ void	ft_push(t_list **first, t_list **second)
 		return ;
 	ft_lstadd_front(second, ft_lstnew((*first)->content));
 	tmp = (*first)->next;
-	ft_lstdelone(*first, delete_lstcontent);
+	free(*first);
 	*first = tmp;
 }
 
