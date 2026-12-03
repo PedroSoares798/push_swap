@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:43:30 by username          #+#    #+#             */
-/*   Updated: 2026/11/30 14:39:02 by pedros           ###   ########.fr       */
+/*   Updated: 2026/12/03 15:58:39 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 //This needs to be cahnged later
 
-void	print_stacks(t_list *a, t_list *b)
+void	print_stacks(t_stack *a, t_stack *b)
 {
-	t_list	*current_a;
-	t_list	*current_b;
+	t_stack	*current_a;
+	t_stack	*current_b;
 
 	current_a = a;
 	current_b = b;
@@ -26,12 +26,12 @@ void	print_stacks(t_list *a, t_list *b)
 	{
 		if (current_a)
 		{
-			printf("A:%s", (char *) current_a->content);
+			printf("A:%i", current_a->content);
 			current_a = current_a->next;
 		}
 		if (current_b)
 		{
-			printf("          B:%s", (char *) current_b->content);
+			printf("          B:%i", current_b->content);
 			current_b = current_b->next;
 		}
 		printf("\n");
@@ -71,7 +71,7 @@ int	check_for_errors(int argc, char **argv)
 				return (-1);
 			j++;
 		}
-		if (check_int(argv[i]) == -1 && argv[i] != "-1")
+		if (check_int(argv[i]) == -1 && ft_strncmp(argv[i], "-1", ft_strlen(argv[i])))
 			return (-1);
 		i++;
 	}
@@ -80,8 +80,8 @@ int	check_for_errors(int argc, char **argv)
 
 int	main(int argc, char **argv)
 {
-	t_list	*stack_a;
-	t_list	*stack_b;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
 	int		i;
 	float	disorder;
 
@@ -98,12 +98,14 @@ int	main(int argc, char **argv)
 	stack_b = NULL;
 	while (argc > i)
 	{
-		ft_lstadd_back(&stack_a, ft_lstnew(argv[i]));
+		printf("Content: %i\n", ft_atoi(argv[i]));
+		ft_stackadd_back(&stack_a, ft_stacknew(ft_atoi(argv[i])));
+		// printf("Last: %i", ft_stacklast(stack_a)->content);
 		i++;
 	}
 	disorder = calculate_disorder(stack_a);
-	print_stacks(stack_a, stack_b);
 	printf("Disorder: %f\n", disorder);
+	print_stacks(stack_a, stack_b);
 	printf("Pushing A\n\n");
 	ft_push(&stack_a, &stack_b);
 	print_stacks(stack_a, stack_b);
