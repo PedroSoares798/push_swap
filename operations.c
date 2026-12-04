@@ -6,7 +6,7 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 15:00:14 by username          #+#    #+#             */
-/*   Updated: 2026/12/03 15:58:56 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:24:47 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void	ft_push(t_stack **first, t_stack **second)
 
 	if (!*first)
 		return ;
-	ft_stackadd_front(second, ft_stacknew((*first)->content));
+	ft_stackadd_front(second, ft_stacknew((*first)->content, (*first)->index));
 	tmp = (*first)->next;
 	free(*first);
 	*first = tmp;
@@ -52,12 +52,16 @@ void	ft_push(t_stack **first, t_stack **second)
 void	ft_swap(t_stack **stack)
 {
 	int first_content;
+	int first_index;
 
 	if (!(*stack) || !(*stack)->next)
 		return ;
 	first_content = (*stack)->content;
+	first_index = (*stack)->index;
 	(*stack)->content = (*stack)->next->content;
+	(*stack)->index = (*stack)->next->index;
 	(*stack)->next->content = first_content;
+	(*stack)->next->index = first_index;
 }
 
 //NEED SEPERATION OF FIRST AND FIRST_CONTENT BECAUSE IT IS A POINTER
@@ -66,17 +70,21 @@ void	ft_rotate(t_stack **stack)
 {
 	t_stack	*first;
 	int first_content;
+	int first_index;
 
 	if (!*stack)
 		return ;
 	first_content = (*stack)->content;
+	first_index = (*stack)->index;
 	first = (*stack);
 	while ((*stack)->next)
 	{
 		(*stack)->content = (*stack)->next->content;
+		(*stack)->index = (*stack)->next->index;
 		*stack = (*stack)->next;
 	}
 	(*stack)->content = first_content;
+	(*stack)->index = first_index;
 	*stack = first;
 }
 
@@ -85,16 +93,22 @@ void	ft_reverse_rotate(t_stack **stack)
 	t_stack	*first;
 	int last_content;
 	int previous_content;
+	int last_index;
+	int previous_index;
 
 	if (!*stack)
 		return ;
 	last_content = ft_stacklast(*stack)->content;
+	last_index = ft_stacklast(*stack)->index;
 	first = (*stack);
 	while ((*stack))
 	{
 		previous_content = (*stack)->content;
+		previous_index = (*stack)->index;
 		(*stack)->content = last_content;
+		(*stack)->index = last_index;
 		last_content = previous_content;
+		last_index = previous_index;
 		*stack = (*stack)->next;
 	}
 	*stack = first;

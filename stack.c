@@ -6,13 +6,13 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:08:24 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/03 16:06:39 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:27:18 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*ft_stacknew(int content)
+t_stack	*ft_stacknew(int content, int index)
 {
 	t_stack	*node;
 
@@ -21,6 +21,7 @@ t_stack	*ft_stacknew(int content)
 		return (NULL);
 	node->content = content;
 	node->next = NULL;
+	node->index = index;
 	return (node);
 }
 
@@ -49,4 +50,26 @@ void	ft_stackadd_back(t_stack **stack, t_stack *new)
 		*stack = new;
 	else
 		ft_stacklast(*stack)->next = new;
+}
+
+void assign_index(t_stack *stack)
+{
+	int	index;
+	t_stack *current;
+	t_stack *dup;
+
+	current = stack;
+	while (current)
+	{
+		dup = stack;
+		index = 1;
+		while (dup)
+		{
+			if (current->content > dup->content)
+				index++;
+			dup = dup->next;
+		}
+		current->index = index;
+		current = current->next;
+	}
 }

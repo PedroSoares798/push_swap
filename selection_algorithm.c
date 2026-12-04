@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   selection_algorithm.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:43:28 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/04 15:57:30 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/04 17:26:56 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,7 @@ void	selection_alg(t_stack **stack_a, t_stack **stack_b, size_t stack_size)
 			ft_rotate(stack_a);
 	}
 	while (index_counter-- >= 1)
+	{
 		ft_push(stack_b, stack_a);
+	}
 }

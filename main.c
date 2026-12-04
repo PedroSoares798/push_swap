@@ -6,7 +6,7 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:43:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/03 15:58:39 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:27:55 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	print_stacks(t_stack *a, t_stack *b)
 		}
 		printf("\n");
 	}
-	printf("\n\n\n");
+	printf("\n");
 }
 
 int	check_int(char *argv)
@@ -98,15 +98,17 @@ int	main(int argc, char **argv)
 	stack_b = NULL;
 	while (argc > i)
 	{
-		printf("Content: %i\n", ft_atoi(argv[i]));
-		ft_stackadd_back(&stack_a, ft_stacknew(ft_atoi(argv[i])));
+		ft_stackadd_back(&stack_a, ft_stacknew(ft_atoi(argv[i]), 0));
 		// printf("Last: %i", ft_stacklast(stack_a)->content);
 		i++;
 	}
 	disorder = calculate_disorder(stack_a);
 	printf("Disorder: %f\n", disorder);
 	print_stacks(stack_a, stack_b);
-	printf("Pushing A\n\n");
-	ft_push(&stack_a, &stack_b);
+	printf("Assining Indexes\n");
+	assign_index(stack_a);
+	printf("Assigned Indexes\n");
+	printf("Using Selection Alg\n");
+	selection_alg(&stack_a, &stack_b, argc - 1);
 	print_stacks(stack_a, stack_b);
 }
