@@ -3,34 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 15:00:14 by username          #+#    #+#             */
-/*   Updated: 2026/11/27 15:29:14 by pedros           ###   ########.fr       */
+/*   Updated: 2026/12/03 15:58:56 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	calculate_disorder(t_list *stack)
+float	calculate_disorder(t_stack *stack)
 {
-	int		i;
-	int		j;
-	t_list	*current_node;
+	t_stack	*current_node;
 	float	mistakes;
 	float	total_pairs;
 
-	i = 0;
 	mistakes = 0;
 	total_pairs = 0;
 	while (stack)
 	{
-		j = i + 1;
 		current_node = stack->next;
 		while (current_node)
 		{
 			total_pairs++;
-			if (ft_atoi(stack->content) > ft_atoi(current_node->content))
+			if (stack->content > current_node->content)
 				mistakes++;
 			current_node = current_node->next;
 		}
@@ -39,13 +35,13 @@ float	calculate_disorder(t_list *stack)
 	return (mistakes / total_pairs);
 }
 
-void	ft_push(t_list **first, t_list **second)
+void	ft_push(t_stack **first, t_stack **second)
 {
-	t_list	*tmp;
+	t_stack	*tmp;
 
 	if (!*first)
 		return ;
-	ft_lstadd_front(second, ft_lstnew((*first)->content));
+	ft_stackadd_front(second, ft_stacknew((*first)->content));
 	tmp = (*first)->next;
 	free(*first);
 	*first = tmp;
@@ -53,53 +49,53 @@ void	ft_push(t_list **first, t_list **second)
 
 //CANNOT DELETE CONTENT, IT IS A POINTER AND WILL BREAK
 
-void	ft_swap(t_list **lst)
+void	ft_swap(t_stack **stack)
 {
-	void	*first_content;
+	int first_content;
 
-	if (!(*lst) || !(*lst)->next)
+	if (!(*stack) || !(*stack)->next)
 		return ;
-	first_content = (*lst)->content;
-	(*lst)->content = (*lst)->next->content;
-	(*lst)->next->content = first_content;
+	first_content = (*stack)->content;
+	(*stack)->content = (*stack)->next->content;
+	(*stack)->next->content = first_content;
 }
 
 //NEED SEPERATION OF FIRST AND FIRST_CONTENT BECAUSE IT IS A POINTER
 
-void	ft_rotate(t_list **lst)
+void	ft_rotate(t_stack **stack)
 {
-	t_list	*first;
-	void	*first_content;
+	t_stack	*first;
+	int first_content;
 
-	if (!*lst)
+	if (!*stack)
 		return ;
-	first_content = (*lst)->content;
-	first = (*lst);
-	while ((*lst)->next)
+	first_content = (*stack)->content;
+	first = (*stack);
+	while ((*stack)->next)
 	{
-		(*lst)->content = (*lst)->next->content;
-		*lst = (*lst)->next;
+		(*stack)->content = (*stack)->next->content;
+		*stack = (*stack)->next;
 	}
-	(*lst)->content = first_content;
-	*lst = first;
+	(*stack)->content = first_content;
+	*stack = first;
 }
 
-void	ft_reverse_rotate(t_list **lst)
+void	ft_reverse_rotate(t_stack **stack)
 {
-	t_list	*first;
-	void	*last_content;
-	void	*previous_content;
+	t_stack	*first;
+	int last_content;
+	int previous_content;
 
-	if (!*lst)
+	if (!*stack)
 		return ;
-	last_content = ft_lstlast(*lst)->content;
-	first = (*lst);
-	while ((*lst))
+	last_content = ft_stacklast(*stack)->content;
+	first = (*stack);
+	while ((*stack))
 	{
-		previous_content = (*lst)->content;
-		(*lst)->content = last_content;
+		previous_content = (*stack)->content;
+		(*stack)->content = last_content;
 		last_content = previous_content;
-		*lst = (*lst)->next;
+		*stack = (*stack)->next;
 	}
-	*lst = first;
+	*stack = first;
 }

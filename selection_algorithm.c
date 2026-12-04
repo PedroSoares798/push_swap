@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:43:28 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/03 16:46:21 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/04 15:57:30 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,19 @@
 
 void	selection_alg(t_stack **stack_a, t_stack **stack_b, size_t stack_size)
 {
-	size_t	counter;
-	size_t	swap_count;
-	size_t	lowest;
+	size_t	index_counter;
 
-	swap_count = 0;
-	while ((*stack_a) != NULL)
+	index_counter = 1;
+	while (index_counter <= stack_size)
 	{
-		counter = 0;
-		lowest = (*stack_a)->content;
-		while (counter < stack_size)
+		if ((*stack_a)->index == index_counter)
 		{
-			if ((*stack_a)->content < lowest)
-				lowest = (*stack_a)->content;
-			ft_rotate(stack_a);
-			counter++;
+			ft_push(stack_a, stack_b);
+			index_counter++;
 		}
-		while ((*stack_a)->content != lowest)
-			ft_reverse_rotate(stack_a);
-		ft_push(stack_a, stack_b);
-		swap_count++;
+		else
+			ft_rotate(stack_a);
 	}
-	while (swap_count-- > 0)
+	while (index_counter-- >= 1)
 		ft_push(stack_b, stack_a);
 }
