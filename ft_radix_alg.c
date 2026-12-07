@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_insertion_alg.c                                 :+:      :+:    :+:   */
+/*   ft_radix_alg.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 14:38:57 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/03 15:45:58 by jcalha           ###   ########.fr       */
+/*   Created: 2026/12/01 14:38:57 by username          #+#    #+#             */
+/*   Updated: 2026/12/07 15:33:05 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_radix_alg(t_list **stack_a, t_list **stack_b, size_t stack_size)
-{
-	
-}
+// void	ft_radix_alg(t_list **stack_a, t_list **stack_b, size_t stack_size)
+// {
+
+// }

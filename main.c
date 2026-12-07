@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:43:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/04 17:27:55 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:38:11 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ int	main(int argc, char **argv)
 {
 	t_stack	*stack_a;
 	t_stack	*stack_b;
+	t_data	*data;
 	int		i;
 	float	disorder;
 
@@ -94,6 +95,7 @@ int	main(int argc, char **argv)
 		return (0);
 	}
 	i = 1;
+	data = initialize_data(mode_simple);
 	stack_a = NULL;
 	stack_b = NULL;
 	while (argc > i)
@@ -109,6 +111,7 @@ int	main(int argc, char **argv)
 	assign_index(stack_a);
 	printf("Assigned Indexes\n");
 	printf("Using Selection Alg\n");
-	selection_alg(&stack_a, &stack_b, argc - 1);
+	selection_alg(&stack_a, &stack_b, argc - 1, data);
+	printf("Total Moves: %i\n", data->total_moves);
 	print_stacks(stack_a, stack_b);
 }

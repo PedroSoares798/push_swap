@@ -1,0 +1,66 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   data.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 15:08:18 by username          #+#    #+#             */
+/*   Updated: 2026/12/07 15:29:07 by pedros           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+t_data	*initialize_data(enum_modes mode)
+{
+	t_data	*data;
+	int		i;
+
+	data = malloc(sizeof(t_data));
+	if (!data)
+		return (NULL);
+	data->total_moves = 0;
+	i = 0;
+	while (i < 11)
+	{
+		data->moves[i] = 0;
+		i++;
+	}
+	data->mode = mode;
+	return (data);
+}
+
+static void	emit_output(ops_enum op)
+{
+	if (op == 0)
+		write(1, "sa\n", 3);
+	else if (op == 1)
+		write(1, "sb\n", 3);
+	else if (op == 2)
+		write(1, "ss\n", 3);
+	else if (op == 3)
+		write(1, "pa\n", 3);
+	else if (op == 4)
+		write(1, "pb\n", 3);
+	else if (op == 5)
+		write(1, "ra\n", 3);
+	else if (op == 6)
+		write(1, "rb\n", 3);
+	else if (op == 7)
+		write(1, "rr\n", 3);
+	else if (op == 8)
+		write(1, "rra\n", 4);
+	else if (op == 9)
+		write(1, "rrb\n", 4);
+	else if (op == 10)
+		write(1, "rrr\n", 4);
+}
+
+void	conclude_op(t_data *data, ops_enum op)
+{
+	data->moves[op] += 1;
+	data->total_moves += 1;
+	if (data->mode != mode_bench)
+		emit_output(op);
+}

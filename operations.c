@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 15:00:14 by username          #+#    #+#             */
-/*   Updated: 2026/12/04 17:24:47 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:26:36 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ float	calculate_disorder(t_stack *stack)
 	return (mistakes / total_pairs);
 }
 
-void	ft_push(t_stack **first, t_stack **second)
+void ft_push(t_stack * *first, t_stack * *second,
+	t_data	*data, ops_enum operation)
 {
 	t_stack	*tmp;
 
@@ -45,14 +46,15 @@ void	ft_push(t_stack **first, t_stack **second)
 	tmp = (*first)->next;
 	free(*first);
 	*first = tmp;
+	conclude_op(data, operation);
 }
 
 //CANNOT DELETE CONTENT, IT IS A POINTER AND WILL BREAK
 
-void	ft_swap(t_stack **stack)
+void	ft_swap(t_stack **stack, t_data *data, ops_enum operation)
 {
-	int first_content;
-	int first_index;
+	int	first_content;
+	int	first_index;
 
 	if (!(*stack) || !(*stack)->next)
 		return ;
@@ -62,15 +64,16 @@ void	ft_swap(t_stack **stack)
 	(*stack)->index = (*stack)->next->index;
 	(*stack)->next->content = first_content;
 	(*stack)->next->index = first_index;
+	conclude_op(data, operation);
 }
 
 //NEED SEPERATION OF FIRST AND FIRST_CONTENT BECAUSE IT IS A POINTER
 
-void	ft_rotate(t_stack **stack)
+void	ft_rotate(t_stack **stack, t_data *data, ops_enum operation)
 {
 	t_stack	*first;
-	int first_content;
-	int first_index;
+	int		first_content;
+	int		first_index;
 
 	if (!*stack)
 		return ;
@@ -86,15 +89,16 @@ void	ft_rotate(t_stack **stack)
 	(*stack)->content = first_content;
 	(*stack)->index = first_index;
 	*stack = first;
+	conclude_op(data, operation);
 }
 
-void	ft_reverse_rotate(t_stack **stack)
+void	ft_reverse_rotate(t_stack **stack, t_data *data, ops_enum operation)
 {
 	t_stack	*first;
-	int last_content;
-	int previous_content;
-	int last_index;
-	int previous_index;
+	int		last_content;
+	int		previous_content;
+	int		last_index;
+	int		previous_index;
 
 	if (!*stack)
 		return ;
@@ -112,4 +116,5 @@ void	ft_reverse_rotate(t_stack **stack)
 		*stack = (*stack)->next;
 	}
 	*stack = first;
+	conclude_op(data, operation);
 }
