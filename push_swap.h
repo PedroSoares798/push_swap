@@ -6,7 +6,7 @@
 /*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:44:49 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 15:30:21 by pedros           ###   ########.fr       */
+/*   Updated: 2026/12/07 16:38:15 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,11 @@ t_stack	*ft_stacklast(t_stack *stack);
 void	ft_stackadd_back(t_stack **stack, t_stack *new);
 void selection_alg(t_stack * *stack_a, t_stack * *stack_b,
 	size_t	stack_size, t_data *data);
+void chunk_sort(t_stack * *stack_a, t_stack * *stack_b,
+	size_t	stack_size, t_data *data);
 void	assign_index(t_stack *stack);
 t_data	*initialize_data(enum_modes mode);
 void	conclude_op(t_data *data, ops_enum op);
+void	print_stacks(t_stack *a, t_stack *b);
 
 #endif

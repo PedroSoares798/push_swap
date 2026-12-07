@@ -6,7 +6,7 @@
 /*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:43:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 15:38:11 by pedros           ###   ########.fr       */
+/*   Updated: 2026/12/07 20:15:10 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,21 @@ int	check_for_errors(int argc, char **argv)
 	return (1);
 }
 
+// TEMPORARY FUNCTION FOR TESTING
+
+void	check_move_count(t_data *data)
+{
+	int	i;
+
+	printf("Total Moves: %i\n", data->total_moves);
+	i = 0;
+	while (i < 11)
+	{
+		printf("Moves for op numb %i: %i\n", i, data->moves[i]);
+		i++;
+	}
+}
+
 int	main(int argc, char **argv)
 {
 	t_stack	*stack_a;
@@ -86,7 +101,7 @@ int	main(int argc, char **argv)
 	int		i;
 	float	disorder;
 
-	if (argc < 2)
+	if (argc < 3)
 		return (0);
 	if (check_for_errors(argc, argv) < 0)
 	{
@@ -106,12 +121,12 @@ int	main(int argc, char **argv)
 	}
 	disorder = calculate_disorder(stack_a);
 	printf("Disorder: %f\n", disorder);
-	print_stacks(stack_a, stack_b);
+	//print_stacks(stack_a, stack_b);
 	printf("Assining Indexes\n");
 	assign_index(stack_a);
 	printf("Assigned Indexes\n");
-	printf("Using Selection Alg\n");
-	selection_alg(&stack_a, &stack_b, argc - 1, data);
-	printf("Total Moves: %i\n", data->total_moves);
-	print_stacks(stack_a, stack_b);
+	printf("Using Chunk Alg\n");
+	chunk_sort(&stack_a, &stack_b, argc - 1, data);
+	check_move_count(data);
+	//print_stacks(stack_a, stack_b);
 }
