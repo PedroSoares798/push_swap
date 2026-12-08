@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:43:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 20:15:10 by pedros           ###   ########.fr       */
+/*   Updated: 2026/12/08 16:13:54 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,7 +126,8 @@ int	main(int argc, char **argv)
 	assign_index(stack_a);
 	printf("Assigned Indexes\n");
 	printf("Using Chunk Alg\n");
-	chunk_sort(&stack_a, &stack_b, argc - 1, data);
+	alg_complex(&stack_a, &stack_b, data);
+	// chunk_sort(&stack_a, &stack_b, argc - 1, data);
 	check_move_count(data);
 	//print_stacks(stack_a, stack_b);
 }
