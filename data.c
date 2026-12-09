@@ -6,13 +6,13 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:08:18 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 14:21:32 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 15:32:31 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_data	*initialize_data(t_enum_modes mode)
+t_data	*initialize_data(void)
 {
 	t_data	*data;
 	int		i;
@@ -27,7 +27,8 @@ t_data	*initialize_data(t_enum_modes mode)
 		data->moves[i] = 0;
 		i++;
 	}
-	data->mode = mode;
+	data->mode = 3;
+	data->bench = 0;
 	return (data);
 }
 
@@ -61,6 +62,6 @@ void	conclude_op(t_data *data, t_ops_enum op)
 {
 	data->moves[op] += 1;
 	data->total_moves += 1;
-	if (data->mode != mode_bench)
+	if (data->bench != 1)
 		emit_output(op);
 }

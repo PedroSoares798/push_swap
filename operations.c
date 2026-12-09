@@ -6,13 +6,13 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 15:00:14 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 14:31:02 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 15:42:24 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	calculate_disorder(t_stack *stack)
+void	calculate_disorder(t_stack *stack, t_data *data)
 {
 	t_stack	*current_node;
 	float	mistakes;
@@ -32,7 +32,7 @@ float	calculate_disorder(t_stack *stack)
 		}
 		stack = stack->next;
 	}
-	return (mistakes / total_pairs);
+	data->disorder = mistakes / total_pairs;
 }
 
 void	ft_push(t_stack **first, t_stack **second,

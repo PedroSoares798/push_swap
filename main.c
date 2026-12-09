@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:43:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 14:30:43 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 16:17:04 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,36 +99,19 @@ int	main(int argc, char **argv)
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 	t_data	*data;
-	int		i;
-	float	disorder;
 
 	if (argc < 3)
 		return (0);
 	if (check_for_errors(argc, argv) < 0)
 	{
 		ft_printf("Error\n");
-		//CHANGE TO FT_PRINTF WHEN DELIVERED
 		return (0);
 	}
-	i = 1;
 	data = initialize_data(mode_simple);
 	stack_a = NULL;
 	stack_b = NULL;
-	while (argc > i)
-	{
-		ft_stackadd_back(&stack_a, ft_stacknew(ft_atoi(argv[i]), 0));
-		// ft_printf("Last: %i", ft_stacklast(stack_a)->content);
-		i++;
-	}
-	disorder = calculate_disorder(stack_a);
-	ft_printf("Disorder: %f\n", disorder);
-	//print_stacks(stack_a, stack_b);
-	ft_printf("Assining Indexes\n");
+	parse_args(argv, data);
+	calculate_disorder(stack_a, data);
 	assign_index(stack_a);
-	ft_printf("Assigned Indexes\n");
-	ft_printf("Using Chunk Alg\n");
-	alg_complex(&stack_a, &stack_b, data);
-	// chunk_sort(&stack_a, &stack_b, argc - 1, data);
-	check_move_count(data);
-	//print_stacks(stack_a, stack_b);
+	run_mode(&stack_a, &stack_b, data);
 }

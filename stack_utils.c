@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:06:58 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/09 14:25:00 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 16:14:25 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,14 +42,51 @@ int	ft_stacksize(t_stack *stack)
 int	get_position(t_stack *stack, int index)
 {
 	int		pos;
-	t_stack	*other;
 
-	other = stack;
 	pos = 0;
-	while (other->index != index)
+	while (stack->index != index)
 	{
-		other = other->next;
+		stack = stack->next;
 		pos++;
 	}
 	return (pos);
+}
+
+void	ft_parse_args(char **argv, int argc, t_data *data, t_stack **stack_a)
+{
+	int	i;
+
+	i = 1;
+	if (argv[i] == "--bench")
+	{
+		data->bench = 1;
+		i++;
+	}
+	if (argv[i] == "--simple")
+		data->mode = 0;
+	else if (argv[i] == "--medium")
+		data->mode = 1;
+	else if (argv[i] == "--complex")
+		data->mode = 2;
+	else if (argv[i] == "--adaptive")
+		i++;
+	if (data->mode != 3)
+		i++;
+	while (argc > i)
+	{
+		ft_stackadd_back(&stack_a, ft_stacknew(ft_atoi(argv[i]), 0));
+		i++;
+	}
+}
+
+void	run_mode(t_stack **stack_a, t_stack **stack_b, t_data *data)
+{
+	if (data->mode == 3)
+		adaptive_alg(data);
+	else if (data->mode == 0)
+		selection_alg(stack_a, stack_b, data);
+	else if (data->mode == 1)
+		chunk_sort(stack_a, stack_b, data);
+	else if (data->mode == 2)
+		radix_sort(stack_a, stack_b, data);
 }
