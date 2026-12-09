@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   data.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:08:18 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 23:14:28 by pedros           ###   ########.fr       */
+/*   Updated: 2026/12/09 14:21:32 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_data	*initialize_data(enum_modes mode)
+t_data	*initialize_data(t_enum_modes mode)
 {
 	t_data	*data;
 	int		i;
@@ -31,7 +31,7 @@ t_data	*initialize_data(enum_modes mode)
 	return (data);
 }
 
-static void	emit_output(ops_enum op)
+static void	emit_output(t_ops_enum op)
 {
 	if (op == 0)
 		write(1, "sa\n", 3);
@@ -57,7 +57,7 @@ static void	emit_output(ops_enum op)
 		write(1, "rrr\n", 4);
 }
 
-void	conclude_op(t_data *data, ops_enum op)
+void	conclude_op(t_data *data, t_ops_enum op)
 {
 	data->moves[op] += 1;
 	data->total_moves += 1;

@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:38:57 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/08 16:13:34 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 14:13:15 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,20 +20,6 @@ size_t	bit_counter(size_t stack_size)
 	while (stack_size >> bit_counter != 0)
 		bit_counter++;
 	return (bit_counter);
-}
-unsigned int	ft_stacksize(t_stack *stack)
-{
-	unsigned int	size;
-
-	if (!stack)
-		return (0);
-	size = 1;
-	while ((stack != NULL) && (stack-> next != NULL))
-	{
-		size++;
-		stack = stack->next;
-	}
-	return (size);
 }
 
 void	radix(t_stack **stack_a, t_stack **stack_b, size_t bit, t_data *data)

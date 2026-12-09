@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_check.c                                       :+:      :+:    :+:   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:06:58 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/08 15:15:29 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 14:25:00 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,4 +22,34 @@ int	sort_check(t_stack *stack_a)
 			return (0);
 	}
 	return (1);
+}
+
+int	ft_stacksize(t_stack *stack)
+{
+	int	size;
+
+	if (!stack)
+		return (0);
+	size = 1;
+	while ((stack != NULL) && (stack-> next != NULL))
+	{
+		size++;
+		stack = stack->next;
+	}
+	return (size);
+}
+
+int	get_position(t_stack *stack, int index)
+{
+	int		pos;
+	t_stack	*other;
+
+	other = stack;
+	pos = 0;
+	while (other->index != index)
+	{
+		other = other->next;
+		pos++;
+	}
+	return (pos);
 }

@@ -4,7 +4,7 @@ CC = cc
 
 CFLAGS = -Wall -Werror -Wextra
 
-SRC = data chunk_alg radix_alg main operations selection_algorithm stack sort_check
+SRC = data chunk_alg radix_alg main operations selection_algorithm stack stack_utils
 
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a

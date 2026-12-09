@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:44:49 by username          #+#    #+#             */
-/*   Updated: 2026/12/08 16:15:28 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 14:25:44 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ typedef enum operations
 	op_rra,
 	op_rrb,
 	op_rrr
-}	ops_enum;
+}	t_ops_enum;
 
 typedef enum modes
 {
@@ -50,25 +50,30 @@ typedef enum modes
 	mode_complex,
 	mode_adaptive,
 	mode_bench
-}	enum_modes;
+}	t_enum_modes;
 
-void	ft_push(t_stack **first, t_stack **second, t_data *data, ops_enum operation);
-void	ft_swap(t_stack **stack, t_data *data, ops_enum operation);
-void	ft_rotate(t_stack **stack, t_data *data, ops_enum operation);
-void	ft_reverse_rotate(t_stack **stack, t_data *data, ops_enum operation);
-float	calculate_disorder(t_stack *stack);
-t_stack	*ft_stacknew(int content, int index);
-void	ft_stackadd_front(t_stack **stack, t_stack *new);
-t_stack	*ft_stacklast(t_stack *stack);
-void	ft_stackadd_back(t_stack **stack, t_stack *new);
-void selection_alg(t_stack * *stack_a, t_stack * *stack_b, t_data *data);
-void chunk_sort(t_stack * *stack_a, t_stack * *stack_b,
-	size_t	stack_size, t_data *data);
-void alg_complex(t_stack **stack_a, t_stack **stack_b, t_data *data);
-int sort_check(t_stack *stack_a);
-void	assign_index(t_stack *stack);
-t_data	*initialize_data(enum_modes mode);
-void	conclude_op(t_data *data, ops_enum op);
-void	print_stacks(t_stack *a, t_stack *b);
+void			ft_push(t_stack **first, t_stack **second,
+					t_data *data, t_ops_enum operation);
+void			ft_swap(t_stack **stack, t_data *data, t_ops_enum operation);
+void			ft_rotate(t_stack **stack, t_data *data, t_ops_enum operation);
+void			ft_reverse_rotate(t_stack **stack, t_data *data,
+					t_ops_enum operation);
+float			calculate_disorder(t_stack *stack);
+t_stack			*ft_stacknew(int content, int index);
+void			ft_stackadd_front(t_stack **stack, t_stack *new);
+t_stack			*ft_stacklast(t_stack *stack);
+void			ft_stackadd_back(t_stack **stack, t_stack *new);
+void			selection_alg(t_stack **stack_a, t_stack **stack_b,
+					t_data *data);
+void			chunk_sort(t_stack **stack_a, t_stack **stack_b,
+					int stack_size, t_data *data);
+void			alg_complex(t_stack **stack_a, t_stack **stack_b, t_data *data);
+int				sort_check(t_stack *stack_a);
+int				ft_stacksize(t_stack *stack);
+void			assign_index(t_stack *stack);
+t_data			*initialize_data(t_enum_modes mode);
+void			conclude_op(t_data *data, t_ops_enum op);
+void			print_stacks(t_stack *a, t_stack *b);
+int				get_position(t_stack *stack, int index);
 
 #endif

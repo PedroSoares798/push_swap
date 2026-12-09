@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 15:00:14 by username          #+#    #+#             */
-/*   Updated: 2026/12/07 15:26:36 by pedros           ###   ########.fr       */
+/*   Updated: 2026/12/09 14:21:10 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ float	calculate_disorder(t_stack *stack)
 }
 
 void ft_push(t_stack * *first, t_stack * *second,
-	t_data	*data, ops_enum operation)
+	t_data	*data, t_ops_enum operation)
 {
 	t_stack	*tmp;
 
@@ -51,7 +51,7 @@ void ft_push(t_stack * *first, t_stack * *second,
 
 //CANNOT DELETE CONTENT, IT IS A POINTER AND WILL BREAK
 
-void	ft_swap(t_stack **stack, t_data *data, ops_enum operation)
+void	ft_swap(t_stack **stack, t_data *data, t_ops_enum operation)
 {
 	int	first_content;
 	int	first_index;
@@ -69,7 +69,7 @@ void	ft_swap(t_stack **stack, t_data *data, ops_enum operation)
 
 //NEED SEPERATION OF FIRST AND FIRST_CONTENT BECAUSE IT IS A POINTER
 
-void	ft_rotate(t_stack **stack, t_data *data, ops_enum operation)
+void	ft_rotate(t_stack **stack, t_data *data, t_ops_enum operation)
 {
 	t_stack	*first;
 	int		first_content;
@@ -92,7 +92,7 @@ void	ft_rotate(t_stack **stack, t_data *data, ops_enum operation)
 	conclude_op(data, operation);
 }
 
-void	ft_reverse_rotate(t_stack **stack, t_data *data, ops_enum operation)
+void	ft_reverse_rotate(t_stack **stack, t_data *data, t_ops_enum operation)
 {
 	t_stack	*first;
 	int		last_content;
