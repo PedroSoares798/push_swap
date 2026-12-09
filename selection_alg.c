@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:43:28 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 16:43:04 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 17:40:42 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,4 +51,5 @@ void	selection_alg(t_stack **stack_a, t_stack **stack_b, t_data *data)
 	{
 		ft_push(stack_b, stack_a, data, op_pa);
 	}
+	//data->time = ""
 }

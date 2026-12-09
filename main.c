@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:43:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 16:26:47 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 17:14:54 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,22 +21,22 @@ void	print_stacks(t_stack *a, t_stack *b)
 
 	current_a = a;
 	current_b = b;
-	ft_printf("Stack A    Stack B\n");
+	ft_printf_fd(1, "Stack A    Stack B\n");
 	while (current_a || current_b)
 	{
 		if (current_a)
 		{
-			ft_printf("A:%i", current_a->content);
+			ft_printf_fd(1, "A:%i", current_a->content);
 			current_a = current_a->next;
 		}
 		if (current_b)
 		{
-			ft_printf("          B:%i", current_b->content);
+			ft_printf_fd(1, "          B:%i", current_b->content);
 			current_b = current_b->next;
 		}
-		ft_printf("\n");
+		ft_printf_fd(1, "\n");
 	}
-	ft_printf("\n");
+	ft_printf_fd(1, "\n");
 }
 
 int	check_int(char *argv)
@@ -85,11 +85,11 @@ void	check_move_count(t_data *data)
 {
 	int	i;
 
-	ft_printf("Total Moves: %i\n", data->total_moves);
+	ft_printf_fd(1, "Total Moves: %i\n", data->total_moves);
 	i = 0;
 	while (i < 11)
 	{
-		ft_printf("Moves for op numb %i: %i\n", i, data->moves[i]);
+		ft_printf_fd(1, "Moves for op numb %i: %i\n", i, data->moves[i]);
 		i++;
 	}
 }
@@ -104,7 +104,7 @@ int	main(int argc, char **argv)
 		return (0);
 	if (check_for_errors(argc, argv) < 0)
 	{
-		ft_printf("Error\n");
+		ft_printf_fd(1, "Error\n");
 		return (0);
 	}
 	data = initialize_data(mode_simple);

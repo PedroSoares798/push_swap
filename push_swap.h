@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:44:49 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 16:18:47 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 17:40:29 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ typedef struct s_data
 	int		moves[11];
 	int		mode;
 	int		bench;
+	int		adaptive;
+	char	*time;
 	float	disorder;
 }	t_data;
 
@@ -79,5 +81,6 @@ void			print_stacks(t_stack *a, t_stack *b);
 int				get_position(t_stack *stack, int index);
 void			adaptive_alg(t_data *data);
 void			run_mode(t_stack **stack_a, t_stack **stack_b, t_data *data);
+void			print_bench(t_data *data);
 
 #endif

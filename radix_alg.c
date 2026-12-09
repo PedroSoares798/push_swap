@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:38:57 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/09 14:13:15 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 17:40:38 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,5 @@ void	alg_complex(t_stack **stack_a, t_stack **stack_b, t_data *data)
 		radix(stack_a, stack_b, bit, data);
 		bit++;
 	}
+	//data->time = ""
 }
