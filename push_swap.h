@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:44:49 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 16:18:47 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 16:29:18 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,13 +67,12 @@ t_stack			*ft_stacklast(t_stack *stack);
 void			ft_stackadd_back(t_stack **stack, t_stack *new);
 void			selection_alg(t_stack **stack_a, t_stack **stack_b,
 					t_data *data);
-void			chunk_sort(t_stack **stack_a, t_stack **stack_b,
-					int stack_size, t_data *data);
+void			chunk_sort(t_stack **stack_a, t_stack **stack_b, t_data *data);
 void			alg_complex(t_stack **stack_a, t_stack **stack_b, t_data *data);
 int				sort_check(t_stack *stack_a);
 int				ft_stacksize(t_stack *stack);
 void			assign_index(t_stack *stack);
-t_data			*initialize_data(t_enum_modes mode);
+t_data			*initialize_data(void);
 void			conclude_op(t_data *data, t_ops_enum op);
 void			print_stacks(t_stack *a, t_stack *b);
 int				get_position(t_stack *stack, int index);
