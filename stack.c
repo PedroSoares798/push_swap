@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:08:24 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/08 15:15:48 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 14:31:48 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	ft_stackadd_front(t_stack **stack, t_stack *new)
 t_stack	*ft_stacklast(t_stack *stack)
 {
 	if (!stack)
-		return (NULL);	
+		return (NULL);
 	while (stack->next != NULL)
 		stack = stack->next;
 	return (stack);
@@ -52,11 +52,11 @@ void	ft_stackadd_back(t_stack **stack, t_stack *new)
 		ft_stacklast(*stack)->next = new;
 }
 
-void assign_index(t_stack *stack)
+void	assign_index(t_stack *stack)
 {
-	int	index;
-	t_stack *current;
-	t_stack *dup;
+	int		index;
+	t_stack	*current;
+	t_stack	*dup;
 
 	current = stack;
 	while (current)

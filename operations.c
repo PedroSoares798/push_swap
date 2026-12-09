@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 15:00:14 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 14:21:10 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 14:31:02 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ float	calculate_disorder(t_stack *stack)
 	return (mistakes / total_pairs);
 }
 
-void ft_push(t_stack * *first, t_stack * *second,
+void	ft_push(t_stack **first, t_stack **second,
 	t_data	*data, t_ops_enum operation)
 {
 	t_stack	*tmp;

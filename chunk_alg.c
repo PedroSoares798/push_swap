@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:21:11 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 14:24:45 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 14:32:20 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ int	get_sqrt(int n)
 	return (0);
 }
 
-static void send_to_a(t_stack * *stack_a, t_stack * *stack_b,
-	int	stack_size, t_data *data)
+static void	send_to_a(t_stack **stack_a, t_stack **stack_b,
+	int stack_size, t_data *data)
 {
 	int	forward;
 	int	swap;
@@ -55,8 +55,8 @@ static void send_to_a(t_stack * *stack_a, t_stack * *stack_b,
 	}
 }
 
-void chunk_sort(t_stack * *stack_a, t_stack * *stack_b,
-	int	stack_size, t_data *data)
+void	chunk_sort(t_stack **stack_a, t_stack **stack_b,
+	int stack_size, t_data *data)
 {
 	int	chunk;
 	int	limit;
@@ -71,15 +71,14 @@ void chunk_sort(t_stack * *stack_a, t_stack * *stack_b,
 		{
 			ft_push(stack_a, stack_b, data, op_pb);
 			if (*stack_b && (*stack_b)->next
-					&& (*stack_b)->index < (*stack_b)->next->index)
-			ft_swap(stack_b, data, op_sb);
+				&& (*stack_b)->index < (*stack_b)->next->index)
+				ft_swap(stack_b, data, op_sb);
 			i++;
 		}
 		else
 			ft_rotate(stack_a, data, op_ra);
 		if (i == limit)
 			limit += chunk;
-
 	}
 	write(1, "\n\n\n\n", 4);
 	send_to_a(stack_a, stack_b, stack_size, data);
