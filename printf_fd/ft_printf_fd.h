@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf_fd.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:21:11 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/10 14:40:02 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:40:48 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,6 @@ int	ft_putnbr(int fd, int n);
 int	ft_putptr(int fd, void *ptr);
 int	ft_putstr(int fd, char *str);
 int	ft_putunbr(int fd, unsigned int n);
+int ft_putfloat(int fd, double n);
 
 #endif

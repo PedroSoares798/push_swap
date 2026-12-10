@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 14:44:49 by username          #+#    #+#             */
-/*   Updated: 2026/12/10 14:47:50 by jcalha           ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:13 by pedsoare          #+#    #+#             */
+/*   Updated: 2026/12/10 16:15:15 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ typedef struct s_data
 	int		mode;
 	int		bench;
 	int		adaptive;
-	char	*time;
 	float	disorder;
 }	t_data;
 
@@ -54,7 +53,6 @@ typedef enum modes
 	mode_simple,
 	mode_medium,
 	mode_complex,
-	mode_adaptive,
 	mode_bench
 }	t_enum_modes;
 
@@ -71,8 +69,7 @@ t_stack			*ft_stacklast(t_stack *stack);
 void			ft_stackadd_back(t_stack **stack, t_stack *new);
 void			selection_alg(t_stack **stack_a, t_stack **stack_b,
 					t_data *data);
-void			chunk_sort(t_stack **stack_a, t_stack **stack_b,
-					int stack_size, t_data *data);
+void			chunk_sort(t_stack **stack_a, t_stack **stack_b, t_data *data);
 void			alg_complex(t_stack **stack_a, t_stack **stack_b, t_data *data);
 int				sort_check(t_stack *stack_a);
 int				ft_stacksize(t_stack *stack);
@@ -84,7 +81,7 @@ int				get_position(t_stack *stack, int index);
 void			adaptive_alg(t_data *data);
 void			run_mode(t_stack **stack_a, t_stack **stack_b, t_data *data);
 void			print_bench(t_data *data);
-void			parse_args(char **argv, int argc, t_data *data,
+int			parse_args(char **argv, int argc, t_data *data,
 					t_stack **stack_a);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   data.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 15:08:18 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 15:32:31 by jcalha           ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:45 by pedsoare          #+#    #+#             */
+/*   Updated: 2026/12/10 16:15:48 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ t_data	*initialize_data(void)
 	}
 	data->mode = 3;
 	data->bench = 0;
+	data->adaptive = 0;
 	return (data);
 }
 

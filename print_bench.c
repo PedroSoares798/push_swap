@@ -3,22 +3,46 @@
 /*                                                        :::      ::::::::   */
 /*   print_bench.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:21:19 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/09 17:55:57 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:55:42 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+static void	print_mode(t_data *data)
+{
+	char *time;
+	char *mode;
+
+	time = NULL;
+	mode = NULL;
+	if (data->mode == 0)
+	{
+		time = "O(n^2)";
+		mode = "Simple";
+	}
+	else if (data->mode == 1)
+	{
+		time = "O(n√n)";
+		mode = "Medium";
+	}
+	else if (data->mode == 2)
+	{
+		time = "O(n log(n))";
+		mode = "Complex";
+	}
+	if (data->adaptive)
+		mode = "Adaptive";
+	ft_printf_fd(2, "[bench] strategy:  %s / %s\n", mode, time);
+}
+
 void	print_bench(t_data *data)
 {
-	ft_printf_fd(2, "[bench] disorder:  %%\n", data->disorder);
-	if (data->adaptive == 1)
-		ft_printf_fd(2, "[bench] strategy:  Adaptive / %s\n", data->time);
-	else
-		ft_printf_fd(2, "[bench] strategy:  %s / %s\n", data->mode, data->time);
+	ft_printf_fd(2, "[bench] disorder:  %f%\n", data->disorder * 100);
+	print_mode(data);
 	ft_printf_fd(2, "[bench] total_ops:  %d\n", data->total_moves);
 	ft_printf_fd(2, "[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",
 		data->moves[0], data->moves[1], data->moves[2],

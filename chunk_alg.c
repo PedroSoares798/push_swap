@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   chunk_alg.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 17:21:11 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 16:30:55 by jcalha           ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:53 by pedsoare          #+#    #+#             */
+/*   Updated: 2026/12/10 16:16:02 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,17 +55,16 @@ static void	send_to_a(t_stack **stack_a, t_stack **stack_b,
 	}
 }
 
-void	chunk_sort(t_stack **stack_a, t_stack **stack_b,
-	int stack_size, t_data *data)
+void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_data *data)
 {
 	int	chunk;
 	int	limit;
 	int	i;
 
-	chunk = get_sqrt((int) stack_size);
+	chunk = get_sqrt(ft_stacksize(*stack_a));
 	limit = chunk;
 	i = 0;
-	while (i < (int) stack_size)
+	while (i < ft_stacksize(*stack_a))
 	{
 		if ((*stack_a)->index <= limit)
 		{
@@ -80,6 +79,5 @@ void	chunk_sort(t_stack **stack_a, t_stack **stack_b,
 		if (i == limit)
 			limit += chunk;
 	}
-	write(1, "\n\n\n\n", 4);
-	send_to_a(stack_a, stack_b, stack_size, data);
+	send_to_a(stack_a, stack_b, ft_stacksize(*stack_a), data);
 }
