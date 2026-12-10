@@ -30,7 +30,7 @@ $(PRINTF):
 	$(CC) $(CFLAGS) -I$(LIBFT_DIR) -I$(PRINTF_DIR) -c $< -o $@
 
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJ) $(LIBFT_DIR)/%.o
 
 fclean: clean
 	rm -f $(NAME)
