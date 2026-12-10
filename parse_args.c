@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:12:54 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/09 16:19:30 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/09 17:40:48 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,10 @@ void	adaptive_alg(t_data *data)
 void	run_mode(t_stack **stack_a, t_stack **stack_b, t_data *data)
 {
 	if (data->mode == 3)
+	{
+		data->adaptive = 1;
 		adaptive_alg(data);
+	}
 	if (data->mode == 0)
 		selection_alg(stack_a, stack_b, data);
 	else if (data->mode == 1)
