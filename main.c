@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:43:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 17:14:54 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/10 14:25:42 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,11 +107,13 @@ int	main(int argc, char **argv)
 		ft_printf_fd(1, "Error\n");
 		return (0);
 	}
-	data = initialize_data(mode_simple);
+	data = initialize_data();
 	stack_a = NULL;
 	stack_b = NULL;
 	parse_args(argv, data);
 	calculate_disorder(stack_a, data);
 	assign_index(stack_a);
 	run_mode(&stack_a, &stack_b, data);
+	if (data->adaptive)
+		print_bench(data);
 }

@@ -6,7 +6,7 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:44:49 by username          #+#    #+#             */
-/*   Updated: 2026/12/10 14:11:27 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/10 14:19:59 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ typedef struct s_data
 	int		mode;
 	int		bench;
 	int		adaptive;
-	char	*time;
 	float	disorder;
 }	t_data;
 
@@ -52,7 +51,6 @@ typedef enum modes
 	mode_simple,
 	mode_medium,
 	mode_complex,
-	mode_adaptive,
 	mode_bench
 }	t_enum_modes;
 
