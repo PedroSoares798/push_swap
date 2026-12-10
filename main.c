@@ -6,7 +6,7 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:43:30 by username          #+#    #+#             */
-/*   Updated: 2026/12/10 14:25:42 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:28:00 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,7 @@ int	main(int argc, char **argv)
 	data = initialize_data();
 	stack_a = NULL;
 	stack_b = NULL;
-	parse_args(argv, data);
+	parse_args(argv, argc, data, &stack_a);
 	calculate_disorder(stack_a, data);
 	assign_index(stack_a);
 	run_mode(&stack_a, &stack_b, data);

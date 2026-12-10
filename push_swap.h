@@ -6,13 +6,15 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:44:49 by username          #+#    #+#             */
-/*   Updated: 2026/12/10 14:19:59 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:28:15 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include "libft/libft.h"
+# include "printf_fd/ft_printf_fd.h"
+# include <limits.h>
 
 typedef struct s_stack
 {
@@ -60,7 +62,7 @@ void			ft_swap(t_stack **stack, t_data *data, t_ops_enum operation);
 void			ft_rotate(t_stack **stack, t_data *data, t_ops_enum operation);
 void			ft_reverse_rotate(t_stack **stack, t_data *data,
 					t_ops_enum operation);
-float			calculate_disorder(t_stack *stack, t_data *data);
+void			calculate_disorder(t_stack *stack, t_data *data);
 t_stack			*ft_stacknew(int content, int index);
 void			ft_stackadd_front(t_stack **stack, t_stack *new);
 t_stack			*ft_stacklast(t_stack *stack);
@@ -79,5 +81,7 @@ int				get_position(t_stack *stack, int index);
 void			adaptive_alg(t_data *data);
 void			run_mode(t_stack **stack_a, t_stack **stack_b, t_data *data);
 void			print_bench(t_data *data);
+void			parse_args(char **argv, int argc, t_data *data,
+					t_stack **stack_a);
 
 #endif
