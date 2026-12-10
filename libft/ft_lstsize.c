@@ -1,27 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printf_fd.h                                     :+:      :+:    :+:   */
+/*   ft_lstsize.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/16 14:21:11 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/09 17:12:13 by jcalha           ###   ########.fr       */
+/*   Created: 2026/10/31 14:50:13 by jcalha            #+#    #+#             */
+/*   Updated: 2026/11/03 18:54:25 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_PRINTF_FD_H
-# define FT_PRINTF_FD_H
+#include "libft.h"
 
-# include <stdarg.h>
-# include <unistd.h>
+unsigned int	ft_lstsize(t_list *lst)
+{
+	unsigned int	size;
 
-int	ft_printf(int fd, const char *format, ...);
-int	ft_putchar(int fd, int c);
-int	ft_putnbr_base(int fd, unsigned int n, char *base);
-int	ft_putnbr(int fd, int n);
-int	ft_putptr(int fd, void *ptr);
-int	ft_putstr(int fd, char *str);
-int	ft_putunbr(int fd, unsigned int n);
-
-#endif
+	if (!lst)
+		return (0);
+	size = 1;
+	while ((lst != NULL) && (lst-> next != NULL))
+	{
+		size++;
+		lst = lst->next;
+	}
+	return (size);
+}
