@@ -6,13 +6,51 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:12:54 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/10 15:28:08 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:12:24 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	parse_args(char **argv, int argc, t_data *data, t_stack **stack_a)
+int	check_int(char *argv)
+{
+	int		i;
+	long	numb;
+
+	i = 0;
+	numb = 0;
+	while ((argv[i] >= '0' && argv[i] <= '9') || (argv[i] == '-' && i == 0))
+	{
+		numb = (numb * 10) + (argv[i] - '0');
+		i++;
+	}
+	if (argv[i] || numb > INT_MAX)
+		return (-1);
+	return (numb);
+}
+
+int	check_for_errors(int argc, char **argv, int i)
+{
+	int	j;
+
+	while (argc > i)
+	{
+		j = i + 1;
+		while (argc > j)
+		{
+			if (ft_atoi(argv[i]) == ft_atoi(argv[j]))
+				return (-1);
+			j++;
+		}
+		if (check_int(argv[i]) == -1
+			&& ft_strncmp(argv[i], "-1", ft_strlen(argv[i])))
+			return (-1);
+		i++;
+	}
+	return (1);
+}
+
+int	parse_args(char **argv, int argc, t_data *data, t_stack **stack_a)
 {
 	int	i;
 
@@ -32,11 +70,11 @@ void	parse_args(char **argv, int argc, t_data *data, t_stack **stack_a)
 		i++;
 	if (data->mode != 3)
 		i++;
+	if (check_for_errors(argc, argv, i) < 0)
+		return (-1);
 	while (argc > i)
-	{
-		ft_stackadd_back(stack_a, ft_stacknew(ft_atoi(argv[i]), 0));
-		i++;
-	}
+		ft_stackadd_back(stack_a, ft_stacknew(ft_atoi(argv[i++]), 0));
+	return (1);
 }
 
 void	adaptive_alg(t_data *data)

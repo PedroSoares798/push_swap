@@ -3,31 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 15:00:14 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 15:42:24 by jcalha           ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:27 by pedsoare          #+#    #+#             */
+/*   Updated: 2026/12/10 17:53:49 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
+#include <stdio.h>
 void	calculate_disorder(t_stack *stack, t_data *data)
 {
 	t_stack	*current_node;
 	float	mistakes;
 	float	total_pairs;
 
-	mistakes = 0;
-	total_pairs = 0;
+	mistakes = 0.0f;
+	total_pairs = 0.0f;
 	while (stack)
 	{
 		current_node = stack->next;
 		while (current_node)
 		{
-			total_pairs++;
+			total_pairs += 1.0f;
 			if (stack->content > current_node->content)
-				mistakes++;
+				mistakes += 1.0f;
 			current_node = current_node->next;
 		}
 		stack = stack->next;

@@ -7,6 +7,7 @@ SRCS = ft_printf_fd.c \
 	   ft_putptr.c \
 	   ft_putstr.c \
 	   ft_putunbr.c \
+	   ft_putfloat.c
 
 LIB = /ft_printf_fd.h
 

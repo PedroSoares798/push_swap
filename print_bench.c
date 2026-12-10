@@ -6,7 +6,7 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:21:19 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/10 14:24:37 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:55:42 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@ static void	print_mode(t_data *data)
 	char *time;
 	char *mode;
 
-
+	time = NULL;
+	mode = NULL;
 	if (data->mode == 0)
 	{
 		time = "O(n^2)";
@@ -40,7 +41,7 @@ static void	print_mode(t_data *data)
 
 void	print_bench(t_data *data)
 {
-	ft_printf_fd(2, "[bench] disorder:  %%\n", data->disorder);
+	ft_printf_fd(2, "[bench] disorder:  %f%\n", data->disorder * 100);
 	print_mode(data);
 	ft_printf_fd(2, "[bench] total_ops:  %d\n", data->total_moves);
 	ft_printf_fd(2, "[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",

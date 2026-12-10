@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 17:21:11 by username          #+#    #+#             */
-/*   Updated: 2026/12/09 16:49:12 by pedsoare         ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:53 by pedsoare          #+#    #+#             */
+/*   Updated: 2026/12/10 16:16:02 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,5 @@ void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_data *data)
 		if (i == limit)
 			limit += chunk;
 	}
-	write(1, "\n\n\n\n", 4);
 	send_to_a(stack_a, stack_b, ft_stacksize(*stack_a), data);
 }

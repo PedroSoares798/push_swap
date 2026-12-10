@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 18:05:54 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/09 17:13:40 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/10 17:39:05 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,7 @@
 
 static int	ft_argcheck(int fd, char x, va_list *args)
 {
-	if (x == '%')
-		return (ft_putchar(fd, '%'));
-	else if (x == 'c')
+	if (x == 'c')
 		return (ft_putchar(fd, va_arg(*args, int)));
 	else if (x == 'd' || x == 'i')
 		return (ft_putnbr(fd, va_arg(*args, int)));
@@ -32,6 +30,8 @@ static int	ft_argcheck(int fd, char x, va_list *args)
 				"0123456789ABCDEF"));
 	else if (x == 'p')
 		return (ft_putptr(fd, va_arg(*args, void *)));
+	else if (x == 'f')
+		return (ft_putfloat(fd, va_arg(*args, double)));
 	else
 	{
 		if (ft_putchar(fd, '%') == -1 || ft_putchar(fd, x) == -1)
