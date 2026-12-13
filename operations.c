@@ -3,40 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:15:27 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/10 17:53:49 by pedsoare         ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:27 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 18:18:31 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
-void	calculate_disorder(t_stack *stack, t_data *data)
-{
-	t_stack	*current_node;
-	float	mistakes;
-	float	total_pairs;
 
-	mistakes = 0.0f;
-	total_pairs = 0.0f;
-	while (stack)
-	{
-		current_node = stack->next;
-		while (current_node)
-		{
-			total_pairs += 1.0f;
-			if (stack->content > current_node->content)
-				mistakes += 1.0f;
-			current_node = current_node->next;
-		}
-		stack = stack->next;
-	}
-	data->disorder = mistakes / total_pairs;
-}
-
-void	ft_push(t_stack **first, t_stack **second,
-	t_data	*data, t_ops_enum operation)
+static void	ft_push(t_stack **first, t_stack **second)
 {
 	t_stack	*tmp;
 
@@ -46,12 +22,9 @@ void	ft_push(t_stack **first, t_stack **second,
 	tmp = (*first)->next;
 	free(*first);
 	*first = tmp;
-	conclude_op(data, operation);
 }
 
-//CANNOT DELETE CONTENT, IT IS A POINTER AND WILL BREAK
-
-void	ft_swap(t_stack **stack, t_data *data, t_ops_enum operation)
+static void	ft_swap(t_stack **stack)
 {
 	int	first_content;
 	int	first_index;
@@ -64,12 +37,9 @@ void	ft_swap(t_stack **stack, t_data *data, t_ops_enum operation)
 	(*stack)->index = (*stack)->next->index;
 	(*stack)->next->content = first_content;
 	(*stack)->next->index = first_index;
-	conclude_op(data, operation);
 }
 
-//NEED SEPERATION OF FIRST AND FIRST_CONTENT BECAUSE IT IS A POINTER
-
-void	ft_rotate(t_stack **stack, t_data *data, t_ops_enum operation)
+static void	ft_rotate(t_stack **stack)
 {
 	t_stack	*first;
 	int		first_content;
@@ -89,10 +59,9 @@ void	ft_rotate(t_stack **stack, t_data *data, t_ops_enum operation)
 	(*stack)->content = first_content;
 	(*stack)->index = first_index;
 	*stack = first;
-	conclude_op(data, operation);
 }
 
-void	ft_reverse_rotate(t_stack **stack, t_data *data, t_ops_enum operation)
+static void	ft_reverse_rotate(t_stack **stack)
 {
 	t_stack	*first;
 	int		last_content;
@@ -116,5 +85,33 @@ void	ft_reverse_rotate(t_stack **stack, t_data *data, t_ops_enum operation)
 		*stack = (*stack)->next;
 	}
 	*stack = first;
-	conclude_op(data, operation);
+}
+
+void make_operation(t_stack * *first, t_stack * *second,
+	t_data	*data, t_ops_enum op)
+{
+	if (op == op_sa || op == op_sb)
+		ft_swap(first);
+	else if (op == op_ss)
+	{
+		ft_swap(first);
+		ft_swap(second);
+	}
+	else if (op == op_pa || op == op_pb)
+		ft_push(first, second);
+	else if (op == op_ra || op == op_rb)
+		ft_rotate(first);
+	else if (op == op_rr)
+	{
+		ft_rotate(first);
+		ft_rotate(second);
+	}
+	else if (op == op_rra || op == op_rrb)
+		ft_reverse_rotate(first);
+	else if (op == op_rrr)
+	{
+		ft_reverse_rotate(first);
+		ft_reverse_rotate(second);
+	}
+	conclude_op(data, op);
 }

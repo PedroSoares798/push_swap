@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:15:35 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/10 18:23:02 by pedsoare         ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:35 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 17:30:07 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,8 @@ int	main(int argc, char **argv)
 	data = initialize_data();
 	if (parse_args(argv, argc, data, &stack_a) < 0)
 	{
-		ft_printf_fd(2, "Error"); //MAKE FREE IF NECESSARY
+		ft_printf_fd(2, "Error");
+		free_all(&stack_a, &stack_b, data);
 		return (0);
 	}
 	calculate_disorder(stack_a, data);
@@ -60,4 +61,5 @@ int	main(int argc, char **argv)
 	run_mode(&stack_a, &stack_b, data);
 	if (data->bench == 1)
 		print_bench(data);
+	free_all(&stack_a, &stack_b, data);
 }

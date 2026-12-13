@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:14:43 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/10 16:14:48 by pedsoare         ###   ########.fr       */
+/*   Created: 2026/12/10 16:14:43 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 17:29:20 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	ft_stacksize(t_stack *stack)
 	if (!stack)
 		return (0);
 	size = 1;
-	while ((stack != NULL) && (stack-> next != NULL))
+	while ((stack != NULL) && (stack->next != NULL))
 	{
 		size++;
 		stack = stack->next;
@@ -41,7 +41,7 @@ int	ft_stacksize(t_stack *stack)
 
 int	get_position(t_stack *stack, int index)
 {
-	int		pos;
+	int	pos;
 
 	pos = 0;
 	while (stack->index != index)
@@ -50,4 +50,23 @@ int	get_position(t_stack *stack, int index)
 		pos++;
 	}
 	return (pos);
+}
+
+void	free_all(t_stack **stack_a, t_stack **stack_b, t_data *data)
+{
+	t_stack	*tmp;
+
+	while (*stack_a)
+	{
+		tmp = (*stack_a)->next;
+		free(*stack_a);
+		*stack_a = tmp;
+	}
+	while (*stack_b)
+	{
+		tmp = (*stack_b)->next;
+		free(*stack_b);
+		*stack_b = tmp;
+	}
+	free(data);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   chunk_alg.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:15:53 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/10 16:16:02 by pedsoare         ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:53 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 18:16:32 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ int	get_sqrt(int n)
 	return (0);
 }
 
-static void	send_to_a(t_stack **stack_a, t_stack **stack_b,
-	int stack_size, t_data *data)
+static void send_to_a(t_stack * *stack_a, t_stack * *stack_b,
+	int	stack_size, t_data *data)
 {
 	int	forward;
 	int	swap;
@@ -40,17 +40,17 @@ static void	send_to_a(t_stack **stack_a, t_stack **stack_b,
 		{
 			if (!swap && (*stack_b)->index == stack_size - 1)
 			{
-				ft_push(stack_b, stack_a, data, op_pa);
+				make_operation(stack_b, stack_a, data, op_pa);
 				swap = 1;
 			}
 			else if (forward)
-				ft_rotate(stack_b, data, op_rb);
+				make_operation(stack_b, stack_a, data, op_rb);
 			else
-				ft_reverse_rotate(stack_b, data, op_rrb);
+				make_operation(stack_b, stack_a, data, op_rrb);
 		}
-		ft_push(stack_b, stack_a, data, op_pa);
+		make_operation(stack_b, stack_a, data, op_pa);
 		if (swap)
-			ft_swap(stack_a, data, op_sa);
+			make_operation(stack_a, stack_b, data, op_sa);
 		stack_size -= (1 + swap);
 	}
 }
@@ -68,14 +68,11 @@ void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_data *data)
 	{
 		if ((*stack_a)->index <= limit)
 		{
-			ft_push(stack_a, stack_b, data, op_pb);
-			if (*stack_b && (*stack_b)->next
-				&& (*stack_b)->index < (*stack_b)->next->index)
-				ft_swap(stack_b, data, op_sb);
+			make_operation(stack_a, stack_b, data, op_pb);
 			i++;
 		}
 		else
-			ft_rotate(stack_a, data, op_ra);
+			make_operation(stack_a, stack_b, data, op_ra);
 		if (i == limit)
 			limit += chunk;
 	}

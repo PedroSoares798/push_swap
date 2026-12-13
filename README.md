@@ -78,7 +78,9 @@ It will do this until the `stack_a` is empty and all numbers are sorted in desce
 
 `Medium`
 
-Pedro i love you <3 :D yay yay yipee (write this one dick)
+An adaptation of a `Chunk Sort Algorithm` with a time complexity of `O(n√n)`. It will determine a chunk size by doing the square root of the size of `stack_a` and use it to push into `stack_b` all numbers whose indexes fall below the chunk limit. This results in a semi-sorted `stack_b` in descending order, in which is used an adapted `Selection Sorting Algorithm` to send the numbers in ascending order back to `stack_a`. A function is used to determine whether the algorithm should rotate or reverse rotate.
+`Chunk Sorting` will be utilized by the `adaptive` algorithm if the `disorder` level is superior or equal to 0.2 and lower than 0.5 due to it's efficiency being reduced when the stack is mostly sorted or when the stack is chaotic.
+This algorithm was chosen due to how well it adapted to the framework and due to the fact that we could reutilize some of the code from the `simple`algorithm.
 
 `Complex`
 

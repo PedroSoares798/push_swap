@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   selection_alg.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:15:00 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/10 16:15:03 by pedsoare         ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:00 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 18:08:58 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	select_push_b(t_stack **stack_a, t_stack **stack_b, t_data *data,
-		int index_counter)
+int select_push_b(t_stack * *stack_a, t_stack * *stack_b, t_data * data,
+	int	index_counter)
 {
 	int	stack_size;
 	int	swap;
@@ -27,16 +27,16 @@ int	select_push_b(t_stack **stack_a, t_stack **stack_b, t_data *data,
 			if ((*stack_a)->index == index_counter + 1)
 			{
 				swap = 1;
-				ft_push(stack_a, stack_b, data, op_pb);
+				make_operation(stack_a, stack_b, data, op_pb);
 			}
-			if (get_position (*stack_a, index_counter) <= stack_size / 2)
-				ft_rotate(stack_a, data, op_ra);
+			if (get_position(*stack_a, index_counter) <= stack_size / 2)
+				make_operation(stack_a, stack_b, data, op_ra);
 			else
-				ft_reverse_rotate(stack_a, data, op_rra);
+				make_operation(stack_a, stack_b, data, op_rra);
 		}
-		ft_push(stack_a, stack_b, data, op_pb);
+		make_operation(stack_a, stack_b, data, op_pb);
 		if (swap == 1)
-			ft_swap(stack_b, data, op_sb);
+			make_operation(stack_b, stack_a, data, op_sb);
 		index_counter += 1 + swap;
 	}
 	return (index_counter);
@@ -49,7 +49,6 @@ void	selection_alg(t_stack **stack_a, t_stack **stack_b, t_data *data)
 	index_counter = select_push_b(stack_a, stack_b, data, 1);
 	while (index_counter-- >= 1)
 	{
-		ft_push(stack_b, stack_a, data, op_pa);
+		make_operation(stack_b, stack_a, data, op_pa);
 	}
-	//data->time = ""
 }
