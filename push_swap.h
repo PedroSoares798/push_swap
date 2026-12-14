@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
+/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:15:13 by username          #+#    #+#             */
-/*   Updated: 2026/12/13 18:06:51 by pedros           ###   ########.fr       */
+/*   Created: 2026/12/14 12:34:19 by pedsoare          #+#    #+#             */
+/*   Updated: 2026/12/14 12:34:26 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H

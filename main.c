@@ -6,13 +6,11 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:35 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/14 12:33:05 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:36:13 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-//This needs to be cahnged later
 
 void	print_stacks(t_stack *a, t_stack *b)
 {
