@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:15:53 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/10 18:39:19 by pedsoare         ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:53 by username          #+#    #+#             */
+/*   Updated: 2026/12/14 12:32:48 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ int	get_sqrt(int n)
 	return (0);
 }
 
-static void	send_to_a(t_stack **stack_a, t_stack **stack_b,
-	int stack_size, t_data *data)
+static void send_to_a(t_stack * *stack_a, t_stack * *stack_b,
+	int	stack_size, t_data *data)
 {
 	int	forward;
 	int	swap;
@@ -40,17 +40,17 @@ static void	send_to_a(t_stack **stack_a, t_stack **stack_b,
 		{
 			if (!swap && (*stack_b)->index == stack_size - 1)
 			{
-				ft_push(stack_b, stack_a, data, op_pa);
+				make_operation(stack_b, stack_a, data, op_pa);
 				swap = 1;
 			}
 			else if (forward)
-				ft_rotate(stack_b, data, op_rb);
+				make_operation(stack_b, stack_a, data, op_rb);
 			else
-				ft_reverse_rotate(stack_b, data, op_rrb);
+				make_operation(stack_b, stack_a, data, op_rrb);
 		}
-		ft_push(stack_b, stack_a, data, op_pa);
+		make_operation(stack_b, stack_a, data, op_pa);
 		if (swap)
-			ft_swap(stack_a, data, op_sa);
+			make_operation(stack_a, stack_b, data, op_sa);
 		stack_size -= (1 + swap);
 	}
 }
@@ -70,11 +70,11 @@ void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_data *data)
 	{
 		if ((*stack_a)->index <= limit)
 		{
-			ft_push(stack_a, stack_b, data, op_pb);
+			make_operation(stack_a, stack_b, data, op_pb);
 			i++;
 		}
 		else
-			ft_rotate(stack_a, data, op_ra);
+			make_operation(stack_a, stack_b, data, op_ra);
 		if (i == limit)
 			limit += chunk;
 	}

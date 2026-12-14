@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   data.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pedros <pedros@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:15:45 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/10 16:15:48 by pedsoare         ###   ########.fr       */
+/*   Created: 2026/12/10 16:15:45 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 18:00:10 by pedros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,35 +27,58 @@ t_data	*initialize_data(void)
 		data->moves[i] = 0;
 		i++;
 	}
-	data->mode = 3;
+	data->mode = mode_adaptive;
 	data->bench = 0;
 	data->adaptive = 0;
 	return (data);
 }
 
+void	calculate_disorder(t_stack *stack, t_data *data)
+{
+	t_stack	*current_node;
+	float	mistakes;
+	float	total_pairs;
+
+	mistakes = 0.0f;
+	total_pairs = 0.0f;
+	while (stack)
+	{
+		current_node = stack->next;
+		while (current_node)
+		{
+			total_pairs += 1.0f;
+			if (stack->content > current_node->content)
+				mistakes += 1.0f;
+			current_node = current_node->next;
+		}
+		stack = stack->next;
+	}
+	data->disorder = mistakes / total_pairs;
+}
+
 static void	emit_output(t_ops_enum op)
 {
-	if (op == 0)
+	if (op == op_sa)
 		write(1, "sa\n", 3);
-	else if (op == 1)
+	else if (op == op_sb)
 		write(1, "sb\n", 3);
-	else if (op == 2)
+	else if (op == op_ss)
 		write(1, "ss\n", 3);
-	else if (op == 3)
+	else if (op == op_pa)
 		write(1, "pa\n", 3);
-	else if (op == 4)
+	else if (op == op_pb)
 		write(1, "pb\n", 3);
-	else if (op == 5)
+	else if (op == op_ra)
 		write(1, "ra\n", 3);
-	else if (op == 6)
+	else if (op == op_rb)
 		write(1, "rb\n", 3);
-	else if (op == 7)
+	else if (op == op_rr)
 		write(1, "rr\n", 3);
-	else if (op == 8)
+	else if (op == op_rra)
 		write(1, "rra\n", 4);
-	else if (op == 9)
+	else if (op == op_rrb)
 		write(1, "rrb\n", 4);
-	else if (op == 10)
+	else if (op == op_rrr)
 		write(1, "rrr\n", 4);
 }
 

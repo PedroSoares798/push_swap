@@ -5,8 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 14:38:57 by jcalha            #+#    #+#             */
-/*   Updated: 2026/12/10 18:34:12 by pedsoare         ###   ########.fr       */
+/*   Created: Invalid date        by                   #+#    #+#             */
+/*   Updated: 2026/12/14 12:32:22 by pedsoare         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +35,13 @@ void	radix(t_stack **stack_a, t_stack **stack_b, size_t bit, t_data *data)
 	while (i < size)
 	{
 		if ((((*stack_a)->index >> bit) & 1) == 1)
-			ft_rotate (stack_a, data, op_ra);
+			make_operation(stack_a, stack_b, data, op_ra);
 		else
-			ft_push (stack_a, stack_b, data, op_pb);
+			make_operation(stack_a, stack_b, data, op_pb);
 		i++;
 	}
 	while ((*stack_b) && (*stack_b)->next)
-		ft_push (stack_b, stack_a, data, op_pa);
+		make_operation(stack_b, stack_a, data, op_pa);
 }
 
 void	alg_complex(t_stack **stack_a, t_stack **stack_b, t_data *data)
