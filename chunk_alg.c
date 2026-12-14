@@ -6,7 +6,7 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:53 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/10 16:16:02 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:39:19 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,18 +60,17 @@ void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_data *data)
 	int	chunk;
 	int	limit;
 	int	i;
+	int stack_size;
 
-	chunk = get_sqrt(ft_stacksize(*stack_a));
+	stack_size = ft_stacksize(*stack_a);
+	chunk = get_sqrt(stack_size);
 	limit = chunk;
 	i = 0;
-	while (i < ft_stacksize(*stack_a))
+	while (i < stack_size)
 	{
 		if ((*stack_a)->index <= limit)
 		{
 			ft_push(stack_a, stack_b, data, op_pb);
-			if (*stack_b && (*stack_b)->next
-				&& (*stack_b)->index < (*stack_b)->next->index)
-				ft_swap(stack_b, data, op_sb);
 			i++;
 		}
 		else
@@ -79,5 +78,5 @@ void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_data *data)
 		if (i == limit)
 			limit += chunk;
 	}
-	send_to_a(stack_a, stack_b, ft_stacksize(*stack_a), data);
+	send_to_a(stack_a, stack_b, stack_size, data);
 }

@@ -6,7 +6,7 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:00 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/10 16:15:03 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:33:52 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,5 +51,4 @@ void	selection_alg(t_stack **stack_a, t_stack **stack_b, t_data *data)
 	{
 		ft_push(stack_b, stack_a, data, op_pa);
 	}
-	//data->time = ""
 }
