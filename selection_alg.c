@@ -6,7 +6,7 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:00 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/15 16:01:23 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:03:35 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ int	check_three_members(t_stack * *stack_a, t_data* data, int index_counter)
 	int is_sorted;
 
 	is_sorted = sort_check(*stack_a);
-	ft_printf_fd(1, "%d\n", is_sorted);
 	if (is_sorted == 0 && ft_stacksize(*stack_a) == 3)
 	{
 		if ((*stack_a)->index > (*stack_a)->next->index)
