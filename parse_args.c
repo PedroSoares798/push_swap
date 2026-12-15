@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:34:05 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/14 12:34:08 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:45:12 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,8 @@ int	check_for_errors(int argc, char **argv, int i)
 			j++;
 		}
 		if (check_int(argv[i]) == -1
-				&& ft_strncmp(argv[i], "-1", ft_strlen(argv[i])))
-		return (-1);
+			&& ft_strncmp(argv[i], "-1", ft_strlen(argv[i])))
+			return (-1);
 		i++;
 	}
 	return (1);
