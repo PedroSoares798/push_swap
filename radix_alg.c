@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   radix_alg.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:34:29 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/14 12:34:32 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/14 18:11:38 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	radix(t_stack **stack_a, t_stack **stack_b, size_t bit, t_data *data)
 			make_operation(stack_a, stack_b, data, op_pb);
 		i++;
 	}
-	while ((*stack_b) && (*stack_b)->next)
+	while ((*stack_b))
 		make_operation(stack_b, stack_a, data, op_pa);
 }
 

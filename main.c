@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:35 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/14 12:36:13 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/14 18:12:35 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,5 +59,6 @@ int	main(int argc, char **argv)
 	run_mode(&stack_a, &stack_b, data);
 	if (data->bench == 1)
 		print_bench(data);
+	//print_stacks(stack_a, stack_b);
 	free_all(&stack_a, &stack_b, data);
 }
