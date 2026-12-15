@@ -6,7 +6,7 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:34:19 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/14 12:34:26 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:53:38 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,5 +81,6 @@ void	print_bench(t_data *data);
 int parse_args(char * *argv, int argc, t_data * data,
 	t_stack	**stack_a);
 void	free_all(t_stack **stack_a, t_stack **stack_b, t_data *data);
+void	print_stacks(t_stack *a, t_stack *b);
 
 #endif

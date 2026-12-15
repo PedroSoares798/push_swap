@@ -6,7 +6,7 @@
 /*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:34:37 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/14 12:34:39 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:13:03 by pedsoare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	sort_check(t_stack *stack_a)
 {
-	while (stack_a)
+	while (stack_a && stack_a->next)
 	{
 		if (stack_a->index < stack_a->next->index)
 			stack_a = stack_a->next;
