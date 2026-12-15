@@ -6,13 +6,13 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:00 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/14 17:44:27 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/15 18:18:05 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int select_push_b(t_stack **stack_a, t_stack **stack_b, t_data *data,
+int	select_push_b(t_stack **stack_a, t_stack **stack_b, t_data *data,
 	int	index_counter)
 {
 	int	stack_size;

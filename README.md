@@ -1,6 +1,6 @@
 *This project has been created as part of the 42 curriculum by jcalha, pedsoare.*
 
-# Description:
+# Description
 This project encompasses the creation of the `push_swap` program, an aggregate of algorithms of differing time complexities designed to sort an array of non-repeated numbers through the usage of two `stacks` and utilizing the smallest amount of `operations` from a delineated set. The project's overarching goal is to develop our understanding of how algorithms work, the ways in which they can be categorized and how they may be utilized.
 
 The program's algorithms have all been modified so they may perform their sorting utilizing two stacks, `stack_a` and `stack_b`, as well as the operations detailed below. `push_swap` inserts the received and unsorted number array into `stack_a`, and once the program is finished, the provided number array will now be sorted in ascending order in the same stack.
@@ -21,7 +21,7 @@ The program's algorithms have all been modified so they may perform their sortin
 
 Unless the user includes the `--bench` flag when running `push_swap`, the program's output will consist of each individual operation realized followed by a newline.
 
-# Instructions:
+# Instructions
 
 ### Requirements
 
@@ -89,10 +89,25 @@ The algorithm will then repeat this cycle, now looking at the bit to the left of
 `Radix Sorting` will be utilized by the `adaptive` algorithm if the `disorder` level is superior or equal to 0.5 due to it's efficiency remaining the same regardless of `disorder` level. This allows the two prior algorithms to remain more efficient if the initial array is closer to being fully sorted.
 This algorithm was chosen due to its ease of adaptation into the framework and rules detailed by the assignment and its binary nature encouraging its creator to further develop his knowledge of that particular subject.
 
-# Resources:
+The disorder thresholds for `push_swap`'s adaptive algorithm were determined by the project's subject.pdf file.
+
+# Contributions
+Due to the way we worked on `push_swap` as a group, multiple portions of the code can't be neatly stated as only one contributor's work. These portions will be included on the final `both` section.
+
+`pedsoare` was responsible for the creation of the Chunk Sorting Algorithm, the project's Makefile, the stack creation and initialization processes, any error detecting functions used during development and all of the stack-related operations.
+
+`jcalha` created the Selection and Radix Sorting Algorithms, the `--bench` flag's output and adapted the `ft_printf` function to be useable by this program.
+
+Both contributors worked together on the argument parsing process, the auxiliary functions found within `stack_utils` and `data`, the project's `main` function and its Header.
+
+# Resources
 AI was not used for the duration of this project.
-The following websites were used for their information in the learning process of this project's creator:
+The following websites were used for their information in the learning process of this project's creators:
+
 - geeksforgeeks.org
 - stackoverflow.com
+- ibm.com/docs
+- satyadeepmasheshwari.medium.com
 
-Any further assistance required in both better putting these functions together and furthering the creator's personal programming knowledge was handled by in-person discussions, presentations, co-operative debugging sessions and evaluations.
+Any further assistance required in both completing this project and furthering the creators' knowledge of `push_swap` learning goals was handled by in-person discussions, presentations, co-operative debugging sessions and evaluations.
+ 
