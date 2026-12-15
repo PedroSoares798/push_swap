@@ -6,20 +6,40 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:00 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/15 18:18:05 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/15 18:20:28 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	select_push_b(t_stack **stack_a, t_stack **stack_b, t_data *data,
+int	check_three_members(t_stack * *stack_a, t_data* data, int index_counter)
+{
+	int is_sorted;
+
+	is_sorted = sort_check(*stack_a);
+	if (is_sorted == 0 && ft_stacksize(*stack_a) == 3)
+	{
+		if ((*stack_a)->index > (*stack_a)->next->index)
+			make_operation(stack_a, NULL, data, op_sa);
+		else if ((*stack_a)->index > ft_stacklast(*stack_a)->index)
+			make_operation(stack_a, NULL, data, op_rra);
+		else
+			make_operation(stack_a, NULL, data, op_ra);
+		check_three_members(stack_a, data, index_counter);
+		index_counter += 3;
+		return (1);
+	}
+	return (0);
+}
+
+int select_push_b(t_stack * *stack_a, t_stack * *stack_b, t_data * data,
 	int	index_counter)
 {
 	int	stack_size;
 	int	swap;
 
 	stack_size = ft_stacksize(*stack_a);
-	while (index_counter <= stack_size)
+	while (index_counter <= stack_size && !check_three_members(stack_a, data, index_counter))
 	{
 		swap = 0;
 		while ((*stack_a)->index != index_counter)
