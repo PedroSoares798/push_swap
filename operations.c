@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:34:00 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/14 12:34:03 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:27:25 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ static void	ft_reverse_rotate(t_stack **stack)
 	*stack = first;
 }
 
-void make_operation(t_stack * *first, t_stack * *second,
+void	make_operation(t_stack **first, t_stack **second,
 	t_data	*data, t_ops_enum op)
 {
 	if (op == op_sa || op == op_sb)

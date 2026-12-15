@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putfloat.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:17:46 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/10 18:21:58 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:30:46 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static int	ft_putnum(int fd, int n, int times, int size)
 {
 	char	c;
-	int 	dot;
+	int		dot;
 
 	dot = 0;
 	if (times == 2)
@@ -25,7 +25,7 @@ static int	ft_putnum(int fd, int n, int times, int size)
 	if (dot)
 	{
 		if (ft_putchar(fd, '.') == -1)
-		return (-1);
+			return (-1);
 	}
 	c = (n % 10) + '0';
 	if (ft_putchar(fd, c) == -1)
@@ -37,7 +37,7 @@ static int	ft_calculate_num(int fd, int n)
 {
 	int	len;
 	int	total;
-	int size;
+	int	size;
 
 	len = 0;
 	total = n;
@@ -55,9 +55,9 @@ static int	ft_calculate_num(int fd, int n)
 	return (len + 1);
 }
 
-int ft_putfloat(int fd, double n)
+int	ft_putfloat(int fd, double n)
 {
-	int num;
+	int	num;
 
 	if (n == 100)
 	{
@@ -72,4 +72,3 @@ int ft_putfloat(int fd, double n)
 	num = (int)(n * 100);
 	return (ft_calculate_num(fd, num));
 }
-

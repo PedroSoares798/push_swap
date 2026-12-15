@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:34:19 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/15 12:53:38 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:28:58 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
@@ -57,15 +56,15 @@ typedef enum modes
 	mode_adaptive
 }	t_enum_modes;
 
-void make_operation(t_stack * *first, t_stack * *second,
-	t_data	*data, t_ops_enum op);
+void	make_operation(t_stack **first, t_stack **second,
+			t_data	*data, t_ops_enum op);
 void	calculate_disorder(t_stack *stack, t_data *data);
 t_stack	*ft_stacknew(int content, int index);
 void	ft_stackadd_front(t_stack **stack, t_stack *new);
 t_stack	*ft_stacklast(t_stack *stack);
 void	ft_stackadd_back(t_stack **stack, t_stack *new);
-void selection_alg(t_stack * *stack_a, t_stack * *stack_b,
-	t_data	*data);
+void	selection_alg(t_stack **stack_a, t_stack **stack_b,
+			t_data	*data);
 void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_data *data);
 void	alg_complex(t_stack **stack_a, t_stack **stack_b, t_data *data);
 int		sort_check(t_stack *stack_a);
@@ -78,8 +77,8 @@ int		get_position(t_stack *stack, int index);
 void	adaptive_alg(t_data *data);
 void	run_mode(t_stack **stack_a, t_stack **stack_b, t_data *data);
 void	print_bench(t_data *data);
-int parse_args(char * *argv, int argc, t_data * data,
-	t_stack	**stack_a);
+int		parse_args(char **argv, int argc, t_data *data,
+			t_stack	**stack_a);
 void	free_all(t_stack **stack_a, t_stack **stack_b, t_data *data);
 void	print_stacks(t_stack *a, t_stack *b);
 

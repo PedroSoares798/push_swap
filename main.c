@@ -6,36 +6,11 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:35 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/15 18:20:47 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/15 18:21:23 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	print_stacks(t_stack *a, t_stack *b)
-{
-	t_stack	*current_a;
-	t_stack	*current_b;
-
-	current_a = a;
-	current_b = b;
-	ft_printf_fd(1, "Stack A    Stack B\n");
-	while (current_a || current_b)
-	{
-		if (current_a)
-		{
-			ft_printf_fd(1, "A:%i", current_a->content);
-			current_a = current_a->next;
-		}
-		if (current_b)
-		{
-			ft_printf_fd(1, "          B:%i", current_b->content);
-			current_b = current_b->next;
-		}
-		ft_printf_fd(1, "\n");
-	}
-	ft_printf_fd(1, "\n");
-}
 
 int	main(int argc, char **argv)
 {
@@ -60,6 +35,5 @@ int	main(int argc, char **argv)
 		run_mode(&stack_a, &stack_b, data);
 	if (data->bench == 1)
 		print_bench(data);
-	//print_stacks(stack_a, stack_b);
 	free_all(&stack_a, &stack_b, data);
 }

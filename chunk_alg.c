@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   chunk_alg.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pedsoare <pedsoare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:33:46 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/14 12:33:49 by pedsoare         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:22:01 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ int	get_sqrt(int n)
 	return (0);
 }
 
-static void send_to_a(t_stack * *stack_a, t_stack * *stack_b,
-	int	stack_size, t_data *data)
+static void	send_to_a(t_stack **stack_a, t_stack **stack_b,
+	int stack_size, t_data *data)
 {
 	int	forward;
 	int	swap;
@@ -60,7 +60,7 @@ void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_data *data)
 	int	chunk;
 	int	limit;
 	int	i;
-	int stack_size;
+	int	stack_size;
 
 	stack_size = ft_stacksize(*stack_a);
 	chunk = get_sqrt(stack_size);
