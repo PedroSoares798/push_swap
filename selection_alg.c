@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:00 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/15 18:27:05 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/16 14:51:59 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static int	check(t_stack **stack_a, t_data *data, int index_counter)
 			make_operation(stack_a, NULL, data, op_rra);
 		else
 			make_operation(stack_a, NULL, data, op_ra);
-		check_three_members(stack_a, data, index_counter);
+		check(stack_a, data, index_counter);
 		index_counter += 3;
 		return (1);
 	}

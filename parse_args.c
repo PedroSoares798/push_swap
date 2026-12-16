@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:34:05 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/14 17:45:12 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/16 14:51:39 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,9 +77,9 @@ int	parse_args(char **argv, int argc, t_data *data, t_stack **stack_a)
 	return (1);
 }
 
-void	adaptive_alg(t_data *data)
+void	adaptive_alg(t_stack **stack_a, t_data *data)
 {
-	if (data->disorder < 0.2)
+	if (data->disorder < 0.2 || ft_stacksize(*stack_a) <= 5)
 		data->mode = mode_simple;
 	else if (data->disorder >= 0.2 && data->disorder < 0.5)
 		data->mode = mode_medium;
@@ -92,7 +92,7 @@ void	run_mode(t_stack **stack_a, t_stack **stack_b, t_data *data)
 	if (data->mode == mode_adaptive)
 	{
 		data->adaptive = 1;
-		adaptive_alg(data);
+		adaptive_alg(stack_a, data);
 	}
 	if (data->mode == mode_simple)
 		selection_alg(stack_a, stack_b, data);
