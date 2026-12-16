@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:35 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/15 18:21:23 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/16 18:00:40 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,15 @@ int	main(int argc, char **argv)
 	t_data	*data;
 
 	if (argc < 3)
-		return (0);
+		return (1);
 	stack_a = NULL;
 	stack_b = NULL;
 	data = initialize_data();
 	if (parse_args(argv, argc, data, &stack_a) < 0)
 	{
-		ft_printf_fd(2, "Error");
+		ft_printf_fd(2, "Error\n");
 		free_all(&stack_a, &stack_b, data);
-		return (0);
+		return (2);
 	}
 	calculate_disorder(stack_a, data);
 	assign_index(stack_a);
