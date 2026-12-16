@@ -6,7 +6,7 @@
 /*   By: jcalha <jcalha@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:15:00 by pedsoare          #+#    #+#             */
-/*   Updated: 2026/12/16 14:51:59 by jcalha           ###   ########.fr       */
+/*   Updated: 2026/12/16 16:40:06 by jcalha           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,10 +64,8 @@ int	select_push_b(t_stack **stack_a, t_stack **stack_b, t_data *data,
 
 void	selection_alg(t_stack **stack_a, t_stack **stack_b, t_data *data)
 {
-	int	index_counter;
-
-	index_counter = select_push_b(stack_a, stack_b, data, 1);
-	while (index_counter-- >= 1)
+	select_push_b(stack_a, stack_b, data, 1);
+	while (ft_stacksize(*stack_b))
 	{
 		make_operation(stack_b, stack_a, data, op_pa);
 	}
